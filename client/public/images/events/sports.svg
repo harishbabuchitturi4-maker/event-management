@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06121a"/>
+      <stop offset="55%" stop-color="#0c363e"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <path d="M680 480C760 320 880 240 1090 190" stroke="#34d399" stroke-width="10" stroke-linecap="round"/>
+  <path d="M720 520C800 360 920 280 1120 230" stroke="#60a5fa" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="960" cy="240" r="95" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-width="3"/>
+  <rect x="96" y="150" width="125" height="36" rx="18" fill="#059669" fill-opacity="0.3" stroke="#34d399"/>
+  <text x="158" y="174" text-anchor="middle" fill="#a7f3d0" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700">SPORTS</text>
+  <text x="96" y="265" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="54" font-weight="800">Metro Dawn 10K</text>
+  <text x="96" y="328" fill="#6ee7b7" font-family="Inter,Arial,sans-serif" font-size="42" font-weight="700">&amp; Half Marathon</text>
+  <text x="96" y="405" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="22">Chip Timed Race • Finisher Medals • Recovery Zone</text>
+</svg>

@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-navy-gradient {
+    background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.22), transparent 45%),
+      radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.2), transparent 45%),
+      linear-gradient(135deg, #060a14 0%, #0b1222 50%, #111b33 100%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .btn-gradient {
+    background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+  }
+
+  .btn-gradient:hover {
+    background: linear-gradient(135deg, #6d28d9 0%, #1d4ed8 100%);
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

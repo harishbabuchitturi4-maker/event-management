@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d0b1a"/>
+      <stop offset="50%" stop-color="#311042"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="900" cy="300" r="185" fill="#f59e0b" fill-opacity="0.16" stroke="#fbbf24" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="900" cy="300" r="115" stroke="#f472b6" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="900" cy="300" r="45" fill="#fbbf24" fill-opacity="0.4"/>
+  <rect x="96" y="150" width="145" height="36" rx="18" fill="#d97706" fill-opacity="0.3" stroke="#fbbf24"/>
+  <text x="168" y="174" text-anchor="middle" fill="#fde68a" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700">CULTURAL</text>
+  <text x="96" y="265" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="54" font-weight="800">Heritage Lantern</text>
+  <text x="96" y="328" fill="#fcd34d" font-family="Inter,Arial,sans-serif" font-size="42" font-weight="700">&amp; Arts Showcase</text>
+  <text x="96" y="405" fill="#e2e8f0" font-family="Inter,Arial,sans-serif" font-size="22">Light Installations • Craft • Fusion Stage</text>
+</svg>
