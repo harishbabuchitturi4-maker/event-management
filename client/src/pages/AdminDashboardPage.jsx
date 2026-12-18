@@ -16,6 +16,7 @@ import {
 import api, { getApiErrorMessage } from '../services/api';
 import { useToast } from '../hooks/useToast';
 import AnalyticsBarChart from '../components/AnalyticsBarChart';
+import AdminLogo from '../components/AdminLogo';
 import { DashboardSkeleton } from '../components/Skeletons';
 import { formatCurrency, formatShortDate } from '../utils/constants';
 
@@ -130,22 +131,25 @@ export default function AdminDashboardPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Banner */}
-      <div className="bg-navy-gradient rounded-3xl p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
-        <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300">
-            <ShieldCheck className="w-4 h-4" />
-            Platform Administration
-          </span>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold mt-1">
-            Admin Control Console
-          </h1>
-          <p className="text-sm text-slate-300 mt-1">
-            Monitor platform health, approve or reject submitted events, and manage user roles.
-          </p>
+      <div className="bg-hero-theme rounded-3xl p-6 sm:p-8 text-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-slate-200 shadow-card">
+        <div className="flex items-start sm:items-center gap-4">
+          <AdminLogo size="lg" />
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
+              <ShieldCheck className="w-4 h-4" />
+              Platform Administration
+            </span>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold mt-0.5 text-slate-900">
+              Admin Control Console
+            </h1>
+            <p className="text-sm text-slate-600 mt-1">
+              Monitor platform health, approve or reject submitted events, and manage user roles.
+            </p>
+          </div>
         </div>
-        <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs">
-          <p className="text-slate-300">Pending Event Reviews</p>
-          <p className="font-display text-xl font-extrabold text-amber-300">
+        <div className="px-4 py-2.5 rounded-xl bg-white border border-amber-200 text-xs shadow-sm self-start sm:self-center">
+          <p className="text-slate-500 font-medium">Pending Event Reviews</p>
+          <p className="font-display text-xl font-extrabold text-amber-600">
             {pendingEvents.length}
           </p>
         </div>
@@ -158,7 +162,7 @@ export default function AdminDashboardPage() {
             label: 'Total Users',
             value: stats?.totalUsers ?? 0,
             icon: Users,
-            color: 'text-violet-600 bg-violet-50',
+            color: 'text-brand-600 bg-brand-50',
           },
           {
             label: 'Total Events',
@@ -230,7 +234,7 @@ export default function AdminDashboardPage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-3 text-sm font-bold border-b-2 transition ${
                   activeTab === tab.id
-                    ? 'border-violet-600 text-violet-700'
+                    ? 'border-brand-600 text-brand-700'
                     : 'border-transparent text-slate-500 hover:text-slate-900'
                 }`}
               >
@@ -266,7 +270,7 @@ export default function AdminDashboardPage() {
                       </div>
                       <Link
                         to={`/events/${ev._id}`}
-                        className="font-display font-bold text-slate-900 hover:text-violet-700 block"
+                        className="font-display font-bold text-slate-900 hover:text-brand-700 block"
                       >
                         {ev.title}
                       </Link>
@@ -311,7 +315,7 @@ export default function AdminDashboardPage() {
                     onClick={() => setEventFilter(s)}
                     className={`px-3 py-1 rounded-full text-xs font-semibold capitalize ${
                       eventFilter === s
-                        ? 'bg-navy-900 text-white'
+                        ? 'bg-brand-600 text-white'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -327,7 +331,17 @@ export default function AdminDashboardPage() {
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-100 text-slate-700">
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                            ev.status === 'published'
+                              ? 'bg-emerald-50 text-emerald-700'
+                              : ev.status === 'pending'
+                                ? 'bg-amber-50 text-amber-700'
+                                : ev.status === 'rejected' || ev.status === 'cancelled'
+                                  ? 'bg-rose-50 text-rose-700'
+                                  : 'bg-slate-100 text-slate-700'
+                          }`}
+                        >
                           {ev.status}
                         </span>
                         <span className="text-xs text-slate-500">
@@ -336,7 +350,7 @@ export default function AdminDashboardPage() {
                       </div>
                       <Link
                         to={`/events/${ev._id}`}
-                        className="font-bold text-sm text-slate-900 hover:text-violet-700"
+                        className="font-bold text-sm text-slate-900 hover:text-brand-700"
                       >
                         {ev.title}
                       </Link>
@@ -400,7 +414,7 @@ export default function AdminDashboardPage() {
                     value={userSearch}
                     onChange={(e) => setUserSearch(e.target.value)}
                     placeholder="Search users by name or email..."
-                    className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                    className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
               </div>

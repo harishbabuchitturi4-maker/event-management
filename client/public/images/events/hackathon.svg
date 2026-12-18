@@ -1,22 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#070b18"/>
-      <stop offset="60%" stop-color="#17153b"/>
-      <stop offset="100%" stop-color="#1d4ed8"/>
+      <stop offset="0%" stop-color="#dcfce7"/>
+      <stop offset="50%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#99f6e4"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#0d9488"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <circle cx="960" cy="480" r="240" fill="#7c3aed" fill-opacity="0.22"/>
-  <circle cx="220" cy="120" r="180" fill="#2563eb" fill-opacity="0.18"/>
-  <rect x="740" y="130" width="360" height="270" rx="24" fill="#0b1222" stroke="#3b82f6" stroke-opacity="0.6" stroke-width="2"/>
-  <circle cx="775" cy="165" r="7" fill="#ef4444"/><circle cx="800" cy="165" r="7" fill="#f59e0b"/><circle cx="825" cy="165" r="7" fill="#10b981"/>
-  <text x="775" y="235" fill="#a78bfa" font-family="monospace" font-size="24">&lt;build future /&gt;</text>
-  <text x="775" y="280" fill="#60a5fa" font-family="monospace" font-size="20">const hours = 48;</text>
-  <text x="775" y="320" fill="#34d399" font-family="monospace" font-size="20">ship(idea, team);</text>
-  <rect x="96" y="150" width="164" height="36" rx="18" fill="#2563eb" fill-opacity="0.3" stroke="#60a5fa"/>
-  <text x="178" y="174" text-anchor="middle" fill="#bfdbfe" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700">HACKATHONS</text>
-  <text x="96" y="265" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="56" font-weight="800">NovaHack 48H</text>
-  <text x="96" y="330" fill="#a78bfa" font-family="Inter,Arial,sans-serif" font-size="42" font-weight="700">Global Builders Sprint</text>
-  <text x="96" y="405" fill="#cbd5e1" font-family="Inter,Arial,sans-serif" font-size="22">Mentors • Investor Demo Day • Cloud Credits</text>
+  <circle cx="960" cy="480" r="240" fill="#34d399" fill-opacity="0.32"/>
+  <circle cx="220" cy="120" r="180" fill="#38bdf8" fill-opacity="0.22"/>
+  <rect x="740" y="130" width="360" height="270" rx="24" fill="#ffffff" stroke="#10b981" stroke-width="3"/>
+  <circle cx="775" cy="165" r="8" fill="#fb7185"/><circle cx="802" cy="165" r="8" fill="#fbbf24"/><circle cx="829" cy="165" r="8" fill="#10b981"/>
+  <text x="775" y="235" fill="#059669" font-family="monospace" font-size="24" font-weight="700">&lt;build future /&gt;</text>
+  <text x="775" y="280" fill="#0284c7" font-family="monospace" font-size="20">const hours = 48;</text>
+  <text x="775" y="320" fill="#0d9488" font-family="monospace" font-size="20">ship(idea, team);</text>
+  <rect x="96" y="150" width="168" height="38" rx="19" fill="url(#badge)"/>
+  <text x="180" y="175" text-anchor="middle" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700">HACKATHONS</text>
+  <text x="96" y="265" fill="#0f172a" font-family="Inter,Arial,sans-serif" font-size="56" font-weight="800">NovaHack 48H</text>
+  <text x="96" y="330" fill="#047857" font-family="Inter,Arial,sans-serif" font-size="42" font-weight="700">Global Builders Sprint</text>
+  <text x="96" y="405" fill="#334155" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="500">Mentors • Investor Demo Day • Cloud Credits</text>
 </svg>

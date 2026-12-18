@@ -139,21 +139,21 @@ export default function OrganizerDashboardPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Header */}
-      <div className="bg-navy-gradient rounded-3xl p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+      <div className="bg-hero-theme rounded-3xl p-6 sm:p-8 text-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-slate-200 shadow-card">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-violet-300">
+          <span className="text-xs font-bold uppercase tracking-wider text-brand-700">
             Organizer Studio
           </span>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold mt-1">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold mt-1 text-slate-900">
             Organizer Dashboard
           </h1>
-          <p className="text-sm text-slate-300 mt-1">
+          <p className="text-sm text-slate-600 mt-1">
             Create events, manage ticket capacity, review participants, and export CSV lists.
           </p>
         </div>
         <Link
           to="/events/create"
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl btn-gradient text-white text-sm font-bold shadow-glow"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl btn-primary text-white text-sm font-bold shadow-glow"
         >
           <PlusCircle className="w-4 h-4" />
           Create New Event
@@ -167,7 +167,7 @@ export default function OrganizerDashboardPage() {
             label: 'Total Events',
             value: stats?.totalEvents ?? 0,
             icon: CalendarDays,
-            color: 'text-violet-600 bg-violet-50',
+            color: 'text-brand-600 bg-brand-50',
           },
           {
             label: 'Published Live',
@@ -227,7 +227,7 @@ export default function OrganizerDashboardPage() {
               <p className="text-sm text-slate-500">You haven’t created any events yet.</p>
               <Link
                 to="/events/create"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-gradient text-white text-xs font-bold"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-white text-xs font-bold"
               >
                 <PlusCircle className="w-4 h-4" />
                 Create Your First Event
@@ -244,7 +244,7 @@ export default function OrganizerDashboardPage() {
                     <img
                       src={ev.image}
                       alt={ev.title}
-                      className="w-20 h-16 rounded-xl object-cover bg-navy-900 shrink-0"
+                      className="w-20 h-16 rounded-xl object-cover bg-brand-50 border border-slate-200 shrink-0"
                     />
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -267,7 +267,7 @@ export default function OrganizerDashboardPage() {
                       </div>
                       <Link
                         to={`/events/${ev._id}`}
-                        className="font-display font-bold text-slate-900 hover:text-violet-700"
+                        className="font-display font-bold text-slate-900 hover:text-brand-700"
                       >
                         {ev.title}
                       </Link>
@@ -311,7 +311,7 @@ export default function OrganizerDashboardPage() {
                     </button>
                     <Link
                       to={`/events/${ev._id}/edit`}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-700 text-xs font-semibold"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                       Edit
@@ -344,7 +344,7 @@ export default function OrganizerDashboardPage() {
 
       {/* Participants Modal */}
       {participantsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-sm p-4">
           <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
             <div className="p-5 border-b border-slate-100 flex items-center justify-between">
               <div>
@@ -357,7 +357,7 @@ export default function OrganizerDashboardPage() {
                 <button
                   type="button"
                   onClick={() => handleExportCsv(participantsModal.event)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-gradient text-white text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg btn-primary text-white text-xs font-semibold"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Export CSV
@@ -389,7 +389,7 @@ export default function OrganizerDashboardPage() {
                       <div>
                         <p className="font-bold text-slate-900">
                           {p.attendeeDetails?.fullName}{' '}
-                          <span className="font-mono text-xs font-medium text-violet-600 ml-1">
+                          <span className="font-mono text-xs font-medium text-brand-600 ml-1">
                             ({p.bookingId})
                           </span>
                         </p>
@@ -423,7 +423,7 @@ export default function OrganizerDashboardPage() {
 
       {/* Capacity Modal */}
       {capacityModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-sm p-4">
           <form
             onSubmit={handleSaveCapacity}
             className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4"
@@ -442,7 +442,7 @@ export default function OrganizerDashboardPage() {
                 required
                 value={newTotalTickets}
                 onChange={(e) => setNewTotalTickets(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
             <div className="flex justify-end gap-2">
@@ -455,7 +455,7 @@ export default function OrganizerDashboardPage() {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl btn-gradient text-white text-xs font-bold"
+                className="px-4 py-2 rounded-xl btn-primary text-white text-xs font-bold"
               >
                 Save Capacity
               </button>

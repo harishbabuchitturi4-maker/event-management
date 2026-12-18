@@ -142,17 +142,17 @@ export default function ContactPage() {
   return (
     <div className="bg-slate-50 min-h-[82vh]">
       {/* Hero Banner */}
-      <section className="bg-navy-gradient text-white py-14 sm:py-16 border-b border-white/10">
+      <section className="bg-hero-theme text-slate-900 py-14 sm:py-16 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-3">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-violet-200">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-xs font-semibold text-brand-700">
               <MessageSquare className="w-3.5 h-3.5" />
               EVENTIFY Support &amp; Inquiries
             </span>
-            <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
+            <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
               Get in touch with our team
             </h1>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               Have a question about an event booking, organizer onboarding, or platform feedback?
               Send us a message and it will be delivered directly via Web3Forms.
             </p>
@@ -172,7 +172,7 @@ export default function ContactPage() {
 
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
@@ -203,10 +203,10 @@ export default function ContactPage() {
               </div>
 
               <div className="pt-4 border-t border-slate-100 flex items-start gap-2.5 text-xs text-slate-500">
-                <ShieldCheck className="w-4 h-4 text-violet-500 shrink-0 mt-0.5" />
+                <ShieldCheck className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
                 <span>
                   Looking to manage or cancel an existing reservation? Visit your{' '}
-                  <Link to="/dashboard" className="text-violet-600 font-semibold hover:underline">
+                  <Link to="/dashboard" className="text-brand-600 font-semibold hover:underline">
                     Bookings Dashboard
                   </Link>
                   .
@@ -237,7 +237,7 @@ export default function ContactPage() {
                     <button
                       type="button"
                       onClick={() => setSubmittedData(null)}
-                      className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white btn-gradient shadow-glow transition"
+                      className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white btn-primary shadow-glow transition"
                     >
                       Send Another Message
                     </button>
@@ -299,7 +299,7 @@ export default function ContactPage() {
                           value={form.name}
                           onChange={handleChange}
                           placeholder="Maya Lin"
-                          className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500"
+                          className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500"
                         />
                       </div>
                     </div>
@@ -321,7 +321,7 @@ export default function ContactPage() {
                           value={form.email}
                           onChange={handleChange}
                           placeholder="you@example.com"
-                          className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500"
+                          className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500"
                         />
                       </div>
                     </div>
@@ -342,7 +342,7 @@ export default function ContactPage() {
                           name="topic"
                           value={form.topic}
                           onChange={handleChange}
-                          className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500"
+                          className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500"
                         >
                           {TOPICS.map((topic) => (
                             <option key={topic} value={topic}>
@@ -368,7 +368,7 @@ export default function ContactPage() {
                         value={form.subject}
                         onChange={handleChange}
                         placeholder="Question about ticket reservation"
-                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500"
+                        className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500"
                       />
                     </div>
                   </div>
@@ -388,7 +388,7 @@ export default function ContactPage() {
                       value={form.message}
                       onChange={handleChange}
                       placeholder="Tell us how we can help..."
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/30 focus:border-violet-500 resize-y"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 resize-y"
                     />
                   </div>
 
@@ -399,7 +399,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-white btn-gradient shadow-glow disabled:opacity-60 disabled:cursor-not-allowed transition"
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-white btn-primary shadow-glow disabled:opacity-60 disabled:cursor-not-allowed transition"
                     >
                       <Send className="w-4 h-4" />
                       {submitting ? 'Sending...' : 'Send Message'}

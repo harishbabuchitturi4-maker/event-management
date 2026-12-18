@@ -15,12 +15,12 @@ export default function TicketModal({ booking, onClose }) {
   <style>
     body { font-family: Inter, Arial, sans-serif; background: #f8fafc; padding: 32px; color: #0f172a; }
     .ticket { max-width: 640px; margin: 0 auto; background: #fff; border-radius: 16px; border: 1px solid #cbd5e1; overflow: hidden; }
-    .header { background: linear-gradient(135deg, #0b1222, #4c1d95); color: #fff; padding: 24px; }
+    .header { background: linear-gradient(135deg, #f0fdfa, #e0f2fe); color: #0f172a; padding: 24px; border-bottom: 2px solid #99f6e4; }
     .body { padding: 24px; }
     .row { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
     .label { color: #64748b; font-size: 13px; }
     .val { font-weight: 600; font-size: 14px; }
-    .badge { display: inline-block; background: #ede9fe; color: #5b21b6; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .badge { display: inline-block; background: #f0fdfa; color: #0f766e; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -54,35 +54,35 @@ export default function TicketModal({ booking, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Booking Ticket Confirmation"
     >
-      <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-in fade-in">
+      <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
         {/* Top Banner */}
-        <div className="bg-navy-gradient text-white p-6 relative">
+        <div className="bg-hero-theme text-slate-900 p-6 relative border-b border-slate-200">
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition no-print"
+            className="absolute top-4 right-4 p-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 transition no-print"
             aria-label="Close ticket modal"
           >
             <X className="w-4 h-4" />
           </button>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold mb-3">
             <CheckCircle2 className="w-3.5 h-3.5" />
             {booking.bookingStatus === 'cancelled'
               ? 'Booking Cancelled'
               : 'Confirmed (Demo Booking Mode)'}
           </div>
 
-          <h3 className="font-display text-xl font-bold leading-snug pr-8">
+          <h3 className="font-display text-xl font-bold leading-snug pr-8 text-slate-900">
             {event.title || 'Event Pass'}
           </h3>
-          <p className="text-xs text-slate-300 mt-1">
-            Booking ID: <span className="font-mono font-semibold text-white">{booking.bookingId}</span>
+          <p className="text-xs text-slate-500 mt-1">
+            Booking ID: <span className="font-mono font-semibold text-brand-700">{booking.bookingId}</span>
           </p>
         </div>
 
@@ -101,7 +101,7 @@ export default function TicketModal({ booking, onClose }) {
                 {booking.attendeeDetails?.fullName}
               </p>
               <p className="text-xs text-slate-500">{booking.attendeeDetails?.email}</p>
-              <div className="pt-1 flex items-center gap-2 text-xs font-semibold text-violet-700">
+              <div className="pt-1 flex items-center gap-2 text-xs font-semibold text-brand-700">
                 <Ticket className="w-4 h-4" />
                 {booking.ticketType} × {booking.quantity}
               </div>
@@ -116,7 +116,7 @@ export default function TicketModal({ booking, onClose }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
             <div className="flex items-start gap-2 bg-slate-50 p-3 rounded-xl">
-              <Calendar className="w-4 h-4 text-violet-600 shrink-0 mt-0.5" />
+              <Calendar className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold text-slate-900">{formatDate(event.date)}</p>
                 <p>
@@ -137,7 +137,7 @@ export default function TicketModal({ booking, onClose }) {
             <button
               type="button"
               onClick={handleDownloadTicket}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl btn-gradient text-white text-sm font-semibold shadow-glow transition"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl btn-primary text-white text-sm font-semibold shadow-glow transition"
             >
               <Download className="w-4 h-4" />
               Download Ticket

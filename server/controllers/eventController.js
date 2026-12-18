@@ -377,6 +377,24 @@ const updateEvent = asyncHandler(async (req, res) => {
 
   if (Array.isArray(req.body.ticketTypes) && parsed.ticketTypes.length > 0) {
     event.ticketTypes = parsed.ticketTypes;
+  } else if (req.body.ticketPrice !== undefined) {
+    if (Array.isArray(event.ticketTypes) && event.ticketTypes.length > 0) {
+      event.ticketTypes[0].price = parsed.ticketPrice;
+      if (
+        event.ticketTypes.length === 1 &&
+        (event.ticketTypes[0].name === 'Standard Pass' || event.ticketTypes[0].name === 'Free Pass')
+      ) {
+        event.ticketTypes[0].name = parsed.ticketPrice === 0 ? 'Free Pass' : 'Standard Pass';
+      }
+    } else {
+      event.ticketTypes = [
+        {
+          name: parsed.ticketPrice === 0 ? 'Free Pass' : 'Standard Pass',
+          price: parsed.ticketPrice,
+          description: 'General admission ticket with full event access',
+        },
+      ];
+    }
   }
 
   if (req.body.totalTickets !== undefined) {

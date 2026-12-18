@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { User, Mail, Lock, UserPlus, Sparkles } from 'lucide-react';
+import { User, Mail, Lock, UserPlus } from 'lucide-react';
+import BrandLogo from '../components/BrandLogo';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../hooks/useToast';
 import { getApiErrorMessage } from '../services/api';
@@ -57,11 +58,11 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-[82vh] bg-navy-gradient flex items-center justify-center px-4 py-14">
+    <div className="min-h-[82vh] bg-hero-theme flex items-center justify-center px-4 py-14">
       <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 p-7 sm:p-9 space-y-6">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl btn-gradient flex items-center justify-center mx-auto shadow-glow">
-            <Sparkles className="w-6 h-6 text-white" />
+          <div className="flex justify-center">
+            <BrandLogo size="lg" showText={false} />
           </div>
           <h1 className="font-display text-2xl font-extrabold text-slate-900">
             Create Your Account
@@ -96,7 +97,7 @@ export default function RegisterPage() {
               onClick={() => setAccountType('organizer')}
               className={`py-2 rounded-lg text-xs font-bold transition ${
                 accountType === 'organizer'
-                  ? 'bg-white text-violet-700 shadow-sm'
+                  ? 'bg-white text-brand-700 shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -117,7 +118,7 @@ export default function RegisterPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Alex Morgan"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -135,7 +136,7 @@ export default function RegisterPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="alex@example.com"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -153,7 +154,7 @@ export default function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -171,7 +172,7 @@ export default function RegisterPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -179,7 +180,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3 rounded-xl btn-gradient text-white font-bold text-sm shadow-glow flex items-center justify-center gap-2 disabled:opacity-50 transition"
+            className="w-full py-3 rounded-xl btn-primary text-white font-bold text-sm shadow-glow flex items-center justify-center gap-2 disabled:opacity-50 transition"
           >
             <UserPlus className="w-4 h-4" />
             {submitting ? 'Creating Account...' : 'Create Account'}
@@ -188,7 +189,7 @@ export default function RegisterPage() {
 
         <p className="text-center text-sm text-slate-600">
           Already have an account?{' '}
-          <Link to="/login" className="font-bold text-violet-700 hover:text-violet-900">
+          <Link to="/login" className="font-bold text-brand-700 hover:text-brand-900">
             Log in
           </Link>
         </p>

@@ -184,7 +184,7 @@ export default function EventFormPage() {
                 value={form.title}
                 onChange={handleChange('title')}
                 placeholder="e.g., AI Engineering Summit 2027"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
@@ -195,7 +195,7 @@ export default function EventFormPage() {
               <select
                 value={form.category}
                 onChange={handleChange('category')}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               >
                 {EVENT_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -217,7 +217,7 @@ export default function EventFormPage() {
               value={form.description}
               onChange={handleChange('description')}
               placeholder="Describe the agenda, speakers, prerequisites, and what attendees will experience..."
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
 
@@ -232,7 +232,7 @@ export default function EventFormPage() {
                 required
                 value={form.date}
                 onChange={handleChange('date')}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
             <div>
@@ -244,7 +244,7 @@ export default function EventFormPage() {
                 required
                 value={form.startTime}
                 onChange={handleChange('startTime')}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
             <div>
@@ -256,7 +256,7 @@ export default function EventFormPage() {
                 required
                 value={form.endTime}
                 onChange={handleChange('endTime')}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
             <div>
@@ -267,7 +267,7 @@ export default function EventFormPage() {
                 type="date"
                 value={form.registrationDeadline}
                 onChange={handleChange('registrationDeadline')}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -284,7 +284,7 @@ export default function EventFormPage() {
                 value={form.venue}
                 onChange={handleChange('venue')}
                 placeholder="e.g., Convention Centre Hall B"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
             <div>
@@ -297,7 +297,7 @@ export default function EventFormPage() {
                 value={form.city}
                 onChange={handleChange('city')}
                 placeholder="e.g., Bengaluru"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -314,7 +314,7 @@ export default function EventFormPage() {
                 required
                 value={form.ticketPrice}
                 onChange={handleChange('ticketPrice')}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
             <div>
@@ -327,7 +327,7 @@ export default function EventFormPage() {
                 required
                 value={form.totalTickets}
                 onChange={handleChange('totalTickets')}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -343,7 +343,7 @@ export default function EventFormPage() {
                 value={form.contactEmail}
                 onChange={handleChange('contactEmail')}
                 placeholder="events@organization.com"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
             <div>
@@ -355,7 +355,7 @@ export default function EventFormPage() {
                 value={form.contactPhone}
                 onChange={handleChange('contactPhone')}
                 placeholder="+91 98765 43210"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -384,7 +384,7 @@ export default function EventFormPage() {
               type="button"
               disabled={submitting}
               onClick={() => submitWithStatus('published')}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl btn-gradient text-white text-sm font-bold shadow-glow disabled:opacity-50 ml-auto"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl btn-primary text-white text-sm font-bold shadow-glow disabled:opacity-50 ml-auto"
             >
               <Send className="w-4 h-4" />
               {submitting ? 'Saving...' : isEditMode ? 'Update & Publish' : 'Publish Event'}
@@ -396,11 +396,11 @@ export default function EventFormPage() {
         <div className="lg:col-span-4 space-y-5">
           <div className="bg-white rounded-3xl border border-slate-200 p-5 shadow-card space-y-4">
             <h2 className="font-display text-base font-bold text-slate-900 flex items-center gap-2">
-              <ImageIcon className="w-4 h-4 text-violet-600" />
+              <ImageIcon className="w-4 h-4 text-brand-600" />
               Cover Image Preview
             </h2>
 
-            <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-navy-900 border border-slate-200">
+            <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-brand-50 border border-slate-200">
               {form.image ? (
                 <img
                   src={form.image}
@@ -416,7 +416,7 @@ export default function EventFormPage() {
 
             <label className="block">
               <span className="sr-only">Upload cover image</span>
-              <div className="cursor-pointer w-full py-2.5 px-4 rounded-xl border border-dashed border-violet-300 bg-violet-50/50 hover:bg-violet-50 text-violet-700 text-xs font-bold text-center flex items-center justify-center gap-2 transition">
+              <div className="cursor-pointer w-full py-2.5 px-4 rounded-xl border border-dashed border-brand-300 bg-brand-50/50 hover:bg-brand-50 text-brand-700 text-xs font-bold text-center flex items-center justify-center gap-2 transition">
                 <Upload className="w-4 h-4" />
                 {uploading ? 'Uploading image...' : 'Upload Image (Cloudinary / Local)'}
               </div>
@@ -437,7 +437,7 @@ export default function EventFormPage() {
                 value={form.image}
                 onChange={handleChange('image')}
                 placeholder="https://... or /images/events/..."
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
@@ -451,7 +451,7 @@ export default function EventFormPage() {
                     onClick={() => setForm((p) => ({ ...p, image: preset.url }))}
                     className={`p-1.5 rounded-lg border text-[10px] font-semibold truncate transition ${
                       form.image === preset.url
-                        ? 'border-violet-600 bg-violet-50 text-violet-700'
+                        ? 'border-brand-600 bg-brand-50 text-brand-700'
                         : 'border-slate-200 hover:border-slate-300 text-slate-600'
                     }`}
                   >

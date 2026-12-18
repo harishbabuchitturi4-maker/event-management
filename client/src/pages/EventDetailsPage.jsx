@@ -167,11 +167,13 @@ export default function EventDetailsPage() {
         },
       });
 
+      const nextAvailable = Math.max(0, (event?.availableTickets ?? 0) - quantity);
       setEvent((prev) => ({
         ...prev,
         availableTickets: Math.max(0, prev.availableTickets - quantity),
         ticketsSold: (prev.ticketsSold || 0) + quantity,
       }));
+      setQuantity((prevQty) => Math.min(prevQty, Math.max(1, nextAvailable)));
       setConfirmedBooking(data.booking);
       toast.success('Booking confirmed! Your QR pass is ready.');
     } catch (err) {
@@ -233,7 +235,7 @@ export default function EventDetailsPage() {
         </p>
         <Link
           to="/events"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-gradient text-white text-sm font-semibold"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-primary text-white text-sm font-semibold"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Explore Events
@@ -249,12 +251,12 @@ export default function EventDetailsPage() {
 
   return (
     <div className="bg-slate-50 pb-16">
-      {/* Top Dark Hero Banner */}
-      <div className="bg-navy-gradient text-white py-8 pb-16">
+      {/* Top Light Hero Banner */}
+      <div className="bg-hero-theme text-slate-900 py-8 pb-16 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             to="/events"
-            className="inline-flex items-center gap-1.5 text-sm text-slate-300 hover:text-white mb-6"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-brand-700 mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Events
@@ -263,36 +265,36 @@ export default function EventDetailsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-violet-600/30 border border-violet-400/40 text-violet-200">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 border border-brand-200 text-brand-700">
                   {event.category}
                 </span>
                 {event.isDemo && (
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 border border-white/15 text-slate-200">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700">
                     Demo Event
                   </span>
                 )}
                 {event.status !== 'published' && (
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 border border-amber-400/40 text-amber-200 uppercase">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 border border-amber-200 text-amber-800 uppercase">
                     Status: {event.status}
                   </span>
                 )}
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl font-extrabold leading-tight">
+              <h1 className="font-display text-3xl sm:text-4xl font-extrabold leading-tight text-slate-900">
                 {event.title}
               </h1>
 
-              <div className="flex flex-wrap gap-4 text-sm text-slate-300 pt-1">
+              <div className="flex flex-wrap gap-4 text-sm text-slate-600 pt-1">
                 <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 text-violet-400" />
+                  <Calendar className="w-4 h-4 text-brand-600" />
                   {formatDate(event.date)}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-blue-400" />
+                  <Clock className="w-4 h-4 text-sky-600" />
                   {event.startTime} - {event.endTime}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-emerald-400" />
+                  <MapPin className="w-4 h-4 text-emerald-600" />
                   {event.venue}, {event.city}
                 </span>
               </div>
@@ -303,8 +305,8 @@ export default function EventDetailsPage() {
                   onClick={handleToggleSave}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border transition ${
                     isSaved
-                      ? 'bg-rose-500 border-rose-400 text-white'
-                      : 'bg-white/10 border-white/20 text-white hover:bg-white/15'
+                      ? 'bg-rose-500 border-rose-400 text-white shadow-sm'
+                      : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
                   }`}
                 >
                   <Heart className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
@@ -313,7 +315,7 @@ export default function EventDetailsPage() {
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 border border-white/20 text-white hover:bg-white/15 transition"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition"
                 >
                   <Share2 className="w-4 h-4" />
                   Share
@@ -322,7 +324,7 @@ export default function EventDetailsPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-navy-900">
+              <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-slate-200 shadow-xl bg-brand-50">
                 <img
                   src={event.image}
                   alt={event.title}
@@ -362,7 +364,7 @@ export default function EventDetailsPage() {
                   </p>
                   <div className="h-1.5 w-full bg-slate-200 rounded-full mt-2 overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-violet-600 to-blue-500 rounded-full"
+                      className="h-full bg-gradient-to-r from-brand-600 to-sky-600 rounded-full"
                       style={{ width: `${seatsSoldPct}%` }}
                     />
                   </div>
@@ -377,12 +379,12 @@ export default function EventDetailsPage() {
               </h2>
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-blue-600 text-white font-bold flex items-center justify-center text-lg">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-600 to-sky-600 text-white font-bold flex items-center justify-center text-lg">
                     {event.organizerId?.name?.charAt(0) || 'O'}
                   </div>
                   <div>
                     <p className="font-bold text-slate-900 flex items-center gap-1.5">
-                      <User className="w-4 h-4 text-violet-600" />
+                      <User className="w-4 h-4 text-brand-600" />
                       {event.organizerId?.name || 'Eventify Organizer'}
                     </p>
                     <p className="text-xs text-slate-500 mt-0.5">Verified Event Host</p>
@@ -447,12 +449,12 @@ export default function EventDetailsPage() {
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     placeholder="Share your thoughts about this event..."
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                   <button
                     type="submit"
                     disabled={reviewSubmitting}
-                    className="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 disabled:opacity-50"
+                    className="px-4 py-2 rounded-xl btn-primary text-white text-xs font-semibold disabled:opacity-50"
                   >
                     {reviewSubmitting ? 'Posting...' : 'Submit Review'}
                   </button>
@@ -506,8 +508,8 @@ export default function EventDetailsPage() {
               </div>
 
               {/* Demo Payment Transparency Notice */}
-              <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-violet-50 border border-violet-200 text-xs text-violet-900">
-                <ShieldAlert className="w-4 h-4 text-violet-600 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-brand-50 border border-brand-200 text-xs text-brand-900">
+                <ShieldAlert className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold">Demo Booking Mode:</span> No real money is charged.
                   Reservations atomically lock seats &amp; issue QR passes (Razorpay modular ready).
@@ -528,7 +530,7 @@ export default function EventDetailsPage() {
                         onClick={() => setSelectedTicketType(tier.name)}
                         className={`w-full text-left p-3 rounded-xl border transition flex items-center justify-between ${
                           activeTier?.name === tier.name
-                            ? 'border-violet-600 bg-violet-50/70 ring-1 ring-violet-600'
+                            ? 'border-brand-600 bg-brand-50/70 ring-1 ring-brand-600'
                             : 'border-slate-200 hover:border-slate-300'
                         }`}
                       >
@@ -559,7 +561,7 @@ export default function EventDetailsPage() {
                     value={quantity}
                     onChange={(e) => setQuantity(Number(e.target.value))}
                     disabled={!isBookable}
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-violet-500"
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500"
                   >
                     {Array.from(
                       { length: Math.min(10, Math.max(1, event.availableTickets)) },
@@ -583,7 +585,7 @@ export default function EventDetailsPage() {
                     value={attendeeName}
                     onChange={(e) => setAttendeeName(e.target.value)}
                     placeholder="Attendee Full Name"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                   <input
                     type="email"
@@ -591,21 +593,21 @@ export default function EventDetailsPage() {
                     value={attendeeEmail}
                     onChange={(e) => setAttendeeEmail(e.target.value)}
                     placeholder="Attendee Email Address"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                   <input
                     type="tel"
                     value={attendeePhone}
                     onChange={(e) => setAttendeePhone(e.target.value)}
                     placeholder="Phone Number (Optional)"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                   <input
                     type="text"
                     value={attendeeNotes}
                     onChange={(e) => setAttendeeNotes(e.target.value)}
                     placeholder="Special notes or dietary info (Optional)"
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
 
@@ -622,7 +624,7 @@ export default function EventDetailsPage() {
                 <button
                   type="submit"
                   disabled={!isBookable || bookingSubmitting}
-                  className="w-full py-3.5 rounded-xl btn-gradient text-white font-bold text-sm shadow-glow flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition"
+                  className="w-full py-3.5 rounded-xl btn-primary text-white font-bold text-sm shadow-glow flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition"
                 >
                   <Ticket className="w-4 h-4" />
                   {bookingSubmitting

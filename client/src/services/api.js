@@ -1,5 +1,6 @@
 import axios from 'axios';
 
+// Base URL defaults to local Express backend; override via VITE_API_URL in client/.env
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const api = axios.create({
@@ -7,6 +8,7 @@ const api = axios.create({
   timeout: 15000,
 });
 
+// Automatically attach the stored JWT bearer token to every outgoing API request
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('eventify_token');
   if (token) {
@@ -15,6 +17,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// Clear expired/invalid tokens on 401 responses (except failed login/register attempts)
 api.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -28,6 +31,7 @@ api.interceptors.response.use(
   }
 );
 
+// Extract a user-friendly error message from Axios responses
 export function getApiErrorMessage(error, fallback = 'Something went wrong. Please try again.') {
   return error?.response?.data?.message || error?.message || fallback;
 }

@@ -63,7 +63,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-[80vh] bg-navy-gradient flex items-center justify-center px-4 py-14">
+    <div className="min-h-[80vh] bg-hero-theme flex items-center justify-center px-4 py-14">
       <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 p-7 sm:p-9 space-y-6">
         <Link
           to="/login"
@@ -95,14 +95,14 @@ export default function ForgotPasswordPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
               </div>
             </div>
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3 rounded-xl btn-gradient text-white font-bold text-sm shadow-glow disabled:opacity-50"
+              className="w-full py-3 rounded-xl btn-primary text-white font-bold text-sm shadow-glow disabled:opacity-50"
             >
               {submitting ? 'Generating...' : 'Send Reset Instructions'}
             </button>
@@ -112,7 +112,7 @@ export default function ForgotPasswordPage() {
         {step === 'reset' && (
           <form onSubmit={handleConfirmReset} className="space-y-4">
             {devTokenPreview && (
-              <div className="p-3 rounded-xl bg-violet-50 border border-violet-200 text-xs text-violet-900 break-all">
+              <div className="p-3 rounded-xl bg-brand-50 border border-brand-200 text-xs text-brand-900 break-all">
                 <span className="font-bold">Local Dev Reset Token:</span> {devTokenPreview}
               </div>
             )}
@@ -127,7 +127,7 @@ export default function ForgotPasswordPage() {
                   required
                   value={resetToken}
                   onChange={(e) => setResetToken(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
               </div>
             </div>
@@ -141,13 +141,13 @@ export default function ForgotPasswordPage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Minimum 6 characters"
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3 rounded-xl btn-gradient text-white font-bold text-sm shadow-glow disabled:opacity-50"
+              className="w-full py-3 rounded-xl btn-primary text-white font-bold text-sm shadow-glow disabled:opacity-50"
             >
               {submitting ? 'Updating...' : 'Update Password'}
             </button>
@@ -162,7 +162,7 @@ export default function ForgotPasswordPage() {
             </p>
             <Link
               to="/login"
-              className="inline-block px-6 py-2.5 rounded-xl btn-gradient text-white text-sm font-semibold"
+              className="inline-block px-6 py-2.5 rounded-xl btn-primary text-white text-sm font-semibold"
             >
               Return to Login
             </Link>

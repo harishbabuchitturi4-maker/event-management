@@ -1,4 +1,4 @@
-import { createContext, useCallback, useState } from 'react';
+import { createContext, useCallback, useMemo, useState } from 'react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 
 export const ToastContext = createContext(null);
@@ -21,11 +21,14 @@ export function ToastProvider({ children }) {
     [removeToast]
   );
 
-  const toast = {
-    success: (msg) => showToast(msg, 'success'),
-    error: (msg) => showToast(msg, 'error', 5500),
-    info: (msg) => showToast(msg, 'info'),
-  };
+  const toast = useMemo(
+    () => ({
+      success: (msg) => showToast(msg, 'success'),
+      error: (msg) => showToast(msg, 'error', 5500),
+      info: (msg) => showToast(msg, 'info'),
+    }),
+    [showToast]
+  );
 
   return (
     <ToastContext.Provider value={toast}>
@@ -37,10 +40,10 @@ export function ToastProvider({ children }) {
         {toasts.map((item) => {
           const styles =
             item.type === 'success'
-              ? 'bg-navy-900 border-emerald-500/50 text-white'
+              ? 'bg-white border-emerald-300 text-slate-900'
               : item.type === 'error'
-                ? 'bg-navy-900 border-rose-500/60 text-white'
-                : 'bg-navy-900 border-violet-500/50 text-white';
+                ? 'bg-white border-rose-300 text-slate-900'
+                : 'bg-white border-brand-300 text-slate-900';
 
           const Icon =
             item.type === 'success'
@@ -51,10 +54,10 @@ export function ToastProvider({ children }) {
 
           const iconColor =
             item.type === 'success'
-              ? 'text-emerald-400'
+              ? 'text-emerald-600'
               : item.type === 'error'
-                ? 'text-rose-400'
-                : 'text-violet-400';
+                ? 'text-rose-600'
+                : 'text-brand-600';
 
           return (
             <div
@@ -66,7 +69,7 @@ export function ToastProvider({ children }) {
               <button
                 type="button"
                 onClick={() => removeToast(item.id)}
-                className="text-slate-400 hover:text-white transition"
+                className="text-slate-400 hover:text-slate-700 transition"
                 aria-label="Dismiss notification"
               >
                 <X className="w-4 h-4" />

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
-  Sparkles,
   Menu,
   X,
   PlusCircle,
@@ -12,6 +11,8 @@ import {
   CalendarDays,
   ChevronDown,
 } from 'lucide-react';
+import BrandLogo from './BrandLogo';
+import AdminLogo from './AdminLogo';
 import { useAuth } from '../hooks/useAuth';
 import { useToast } from '../hooks/useToast';
 
@@ -32,25 +33,20 @@ export default function Navbar() {
 
   const navLinkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors ${
-      isActive ? 'text-white' : 'text-slate-300 hover:text-white'
+      isActive ? 'text-brand-700 font-semibold' : 'text-slate-600 hover:text-slate-900'
     }`;
 
   return (
-    <header className="sticky top-0 z-40 bg-navy-950/90 backdrop-blur-xl border-b border-white/10 no-print">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 no-print">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-4">
           {/* Logo */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 group focus:outline-none"
+            className="flex items-center group focus:outline-none"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="w-9 h-9 rounded-xl btn-gradient flex items-center justify-center shadow-glow group-hover:scale-105 transition-transform">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
-            <span className="font-display text-xl font-extrabold tracking-tight text-white">
-              EVENT<span className="text-gradient">IFY</span>
-            </span>
+            <BrandLogo />
           </Link>
 
           {/* Desktop Navigation */}
@@ -92,13 +88,13 @@ export default function Navbar() {
               <>
                 <Link
                   to="/login"
-                  className="px-4 py-2 text-sm font-medium text-slate-200 hover:text-white transition"
+                  className="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-slate-900 transition"
                 >
                   Log In
                 </Link>
                 <Link
                   to="/register"
-                  className="px-4 py-2 rounded-xl text-sm font-semibold text-white btn-gradient shadow-glow transition transform hover:-translate-y-0.5"
+                  className="px-4 py-2 rounded-xl text-sm font-semibold text-white btn-primary shadow-glow transition transform hover:-translate-y-0.5"
                 >
                   Get Started
                 </Link>
@@ -108,26 +104,28 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setMenuOpen((o) => !o)}
-                  className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white transition"
+                  className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-900 transition"
                   aria-expanded={menuOpen}
                   aria-label="Open user menu"
                 >
-                  {user.profileImage ? (
+                  {user.role === 'admin' && !user.profileImage ? (
+                    <AdminLogo size="sm" />
+                  ) : user.profileImage ? (
                     <img
                       src={user.profileImage}
                       alt={user.name}
                       className="w-7 h-7 rounded-lg object-cover"
                     />
                   ) : (
-                    <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-blue-500 flex items-center justify-center text-xs font-bold uppercase">
+                    <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-600 to-sky-600 text-white flex items-center justify-center text-xs font-bold uppercase">
                       {user.name?.charAt(0) || 'U'}
                     </div>
                   )}
                   <div className="text-left leading-tight">
-                    <p className="text-xs font-semibold text-white max-w-[120px] truncate">
+                    <p className="text-xs font-semibold text-slate-900 max-w-[120px] truncate">
                       {user.name}
                     </p>
-                    <p className="text-[10px] uppercase tracking-wider text-violet-300 font-semibold">
+                    <p className="text-[10px] uppercase tracking-wider text-brand-700 font-semibold">
                       {user.role}
                     </p>
                   </div>
@@ -136,15 +134,15 @@ export default function Navbar() {
 
                 {menuOpen && (
                   <div
-                    className="absolute right-0 mt-2 w-56 rounded-2xl bg-navy-900 border border-white/10 shadow-2xl py-2 text-sm text-slate-200"
+                    className="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-slate-200 shadow-2xl py-2 text-sm text-slate-700"
                     onMouseLeave={() => setMenuOpen(false)}
                   >
                     <Link
                       to="/dashboard"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-white/5 hover:text-white"
+                      className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-slate-50 hover:text-slate-900"
                     >
-                      <LayoutDashboard className="w-4 h-4 text-violet-400" />
+                      <LayoutDashboard className="w-4 h-4 text-brand-600" />
                       User Dashboard
                     </Link>
                     {(user.role === 'organizer' || user.role === 'admin') && (
@@ -152,17 +150,17 @@ export default function Navbar() {
                         <Link
                           to="/organizer/dashboard"
                           onClick={() => setMenuOpen(false)}
-                          className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-white/5 hover:text-white"
+                          className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-slate-50 hover:text-slate-900"
                         >
-                          <CalendarDays className="w-4 h-4 text-blue-400" />
+                          <CalendarDays className="w-4 h-4 text-sky-600" />
                           Organizer Dashboard
                         </Link>
                         <Link
                           to="/events/create"
                           onClick={() => setMenuOpen(false)}
-                          className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-white/5 hover:text-white"
+                          className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-slate-50 hover:text-slate-900"
                         >
-                          <PlusCircle className="w-4 h-4 text-emerald-400" />
+                          <PlusCircle className="w-4 h-4 text-emerald-600" />
                           Create New Event
                         </Link>
                       </>
@@ -171,25 +169,25 @@ export default function Navbar() {
                       <Link
                         to="/admin/dashboard"
                         onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-white/5 hover:text-white"
+                        className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-slate-50 hover:text-slate-900"
                       >
-                        <ShieldCheck className="w-4 h-4 text-amber-400" />
+                        <ShieldCheck className="w-4 h-4 text-amber-600" />
                         Admin Dashboard
                       </Link>
                     )}
                     <Link
                       to="/profile"
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-white/5 hover:text-white"
+                      className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-slate-50 hover:text-slate-900"
                     >
                       <User className="w-4 h-4 text-slate-400" />
                       Profile Settings
                     </Link>
-                    <div className="my-1 border-t border-white/10" />
+                    <div className="my-1 border-t border-slate-100" />
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="w-full flex items-center gap-2.5 px-4 py-2.5 text-rose-400 hover:bg-rose-500/10 text-left"
+                      className="w-full flex items-center gap-2.5 px-4 py-2.5 text-rose-600 hover:bg-rose-50 text-left"
                     >
                       <LogOut className="w-4 h-4" />
                       Log Out
@@ -204,7 +202,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
-            className="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10"
+            className="md:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
             aria-label="Toggle mobile menu"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -214,25 +212,25 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-white/10 bg-navy-900 px-4 py-4 space-y-2">
+        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}
-            className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5"
+            className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
             Home
           </Link>
           <Link
             to="/events"
             onClick={() => setMobileOpen(false)}
-            className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5"
+            className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
             Explore Events
           </Link>
           <Link
             to="/contact"
             onClick={() => setMobileOpen(false)}
-            className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5"
+            className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50"
           >
             Contact
           </Link>
@@ -241,7 +239,7 @@ export default function Navbar() {
               <Link
                 to="/dashboard"
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5"
+                className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
                 User Dashboard
               </Link>
@@ -250,14 +248,14 @@ export default function Navbar() {
                   <Link
                     to="/events/create"
                     onClick={() => setMobileOpen(false)}
-                    className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5"
+                    className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50"
                   >
                     Create Event
                   </Link>
                   <Link
                     to="/organizer/dashboard"
                     onClick={() => setMobileOpen(false)}
-                    className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5"
+                    className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50"
                   >
                     Organizer Dashboard
                   </Link>
@@ -267,7 +265,7 @@ export default function Navbar() {
                 <Link
                   to="/admin/dashboard"
                   onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-2.5 rounded-xl text-sm font-medium text-amber-300 hover:bg-white/5"
+                  className="block px-3 py-2.5 rounded-xl text-sm font-medium text-amber-700 hover:bg-amber-50"
                 >
                   Admin Dashboard
                 </Link>
@@ -275,14 +273,14 @@ export default function Navbar() {
               <Link
                 to="/profile"
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5"
+                className="block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
                 Profile
               </Link>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-rose-400 hover:bg-rose-500/10"
+                className="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-rose-600 hover:bg-rose-50"
               >
                 Log Out
               </button>
@@ -292,14 +290,14 @@ export default function Navbar() {
               <Link
                 to="/login"
                 onClick={() => setMobileOpen(false)}
-                className="flex-1 text-center py-2.5 rounded-xl border border-white/15 text-sm font-medium text-white"
+                className="flex-1 text-center py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700"
               >
                 Log In
               </Link>
               <Link
                 to="/register"
                 onClick={() => setMobileOpen(false)}
-                className="flex-1 text-center py-2.5 rounded-xl btn-gradient text-sm font-semibold text-white"
+                className="flex-1 text-center py-2.5 rounded-xl btn-primary text-sm font-semibold text-white"
               >
                 Sign Up
               </Link>

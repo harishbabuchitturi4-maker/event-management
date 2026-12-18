@@ -19,7 +19,14 @@ export function AuthProvider({ children }) {
     const token = localStorage.getItem('eventify_token');
     if (!token) {
       setUser(null);
-      setLoading(false);
+      try {
+        const { data } = await api.get('/health');
+        setServerFirebaseEnabled(Boolean(data.integrations?.firebaseAuth));
+      } catch {
+        setServerFirebaseEnabled(false);
+      } finally {
+        setLoading(false);
+      }
       return;
     }
 

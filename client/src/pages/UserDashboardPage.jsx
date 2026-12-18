@@ -90,29 +90,29 @@ export default function UserDashboardPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Top Header */}
-      <div className="bg-navy-gradient rounded-3xl p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+      <div className="bg-hero-theme rounded-3xl p-6 sm:p-8 text-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-slate-200 shadow-card">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-violet-300">
+          <span className="text-xs font-bold uppercase tracking-wider text-brand-700">
             Attendee Workspace
           </span>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold mt-1">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold mt-1 text-slate-900">
             Welcome, {user?.name}
           </h1>
-          <p className="text-sm text-slate-300 mt-1">
+          <p className="text-sm text-slate-600 mt-1">
             Manage your event tickets, QR passes, saved wishlist, and profile.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link
             to="/events"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-navy-950 font-bold text-sm hover:bg-slate-100 transition"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-primary text-white font-bold text-sm shadow-glow transition"
           >
             Discover Events
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             to="/profile"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/15 transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition"
           >
             <UserIcon className="w-4 h-4" />
             Profile
@@ -127,7 +127,7 @@ export default function UserDashboardPage() {
             label: 'Total Registered',
             value: confirmedBookings.length,
             icon: Ticket,
-            color: 'text-violet-600 bg-violet-50',
+            color: 'text-brand-600 bg-brand-50',
           },
           {
             label: 'Upcoming Events',
@@ -178,7 +178,7 @@ export default function UserDashboardPage() {
             onClick={() => setActiveTab(tab.id)}
             className={`px-4 py-3 text-sm font-bold border-b-2 transition ${
               activeTab === tab.id
-                ? 'border-violet-600 text-violet-700'
+                ? 'border-brand-600 text-brand-700'
                 : 'border-transparent text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -201,7 +201,7 @@ export default function UserDashboardPage() {
               </p>
               <Link
                 to="/events"
-                className="inline-block px-5 py-2.5 rounded-xl btn-gradient text-white text-sm font-semibold"
+                className="inline-block px-5 py-2.5 rounded-xl btn-primary text-white text-sm font-semibold"
               >
                 Explore Events
               </Link>
@@ -223,11 +223,11 @@ export default function UserDashboardPage() {
                     <img
                       src={event.image || '/images/events/tech-summit.svg'}
                       alt={event.title || 'Event'}
-                      className="w-24 h-20 rounded-xl object-cover bg-navy-900 shrink-0"
+                      className="w-24 h-20 rounded-xl object-cover bg-brand-50 border border-slate-200 shrink-0"
                     />
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-violet-700 bg-violet-50 px-2.5 py-0.5 rounded-md">
+                        <span className="font-mono text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">
                           {booking.bookingId}
                         </span>
                         <span
@@ -246,14 +246,14 @@ export default function UserDashboardPage() {
 
                       <Link
                         to={event._id ? `/events/${event._id}` : '/events'}
-                        className="font-display text-lg font-bold text-slate-900 hover:text-violet-700 block"
+                        className="font-display text-lg font-bold text-slate-900 hover:text-brand-700 block"
                       >
                         {event.title || 'Event Unavailable'}
                       </Link>
 
                       <div className="flex flex-wrap gap-4 text-xs text-slate-500">
                         <span className="inline-flex items-center gap-1">
-                          <Calendar className="w-3.5 h-3.5 text-violet-500" />
+                          <Calendar className="w-3.5 h-3.5 text-brand-500" />
                           {formatShortDate(event.date)} • {event.startTime}
                         </span>
                         <span className="inline-flex items-center gap-1">
@@ -277,7 +277,7 @@ export default function UserDashboardPage() {
                     <button
                       type="button"
                       onClick={() => setSelectedTicket(booking)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-primary text-white text-xs font-semibold shadow-sm transition"
                     >
                       <QrCode className="w-4 h-4" />
                       View QR Pass

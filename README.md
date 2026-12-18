@@ -242,3 +242,28 @@ All seeded records are marked with `isDemo: true`:
    - Build command: `npm --prefix client run build`
    - Output directory: `client/dist`
    - Set `VITE_API_URL` to your deployed backend `/api` URL and configure `VITE_FIREBASE_*` keys if using Firebase Auth.
+
+---
+
+## Future Customization & Maintenance Guide
+
+Use this quick reference whenever you want to update colors, add features, or debug locally:
+
+### 1. Changing the Color Combination
+All colors are centralized in two files:
+- **`client/src/index.css`**: Edit the `:root` CSS variables (`--surface-dark-deep`, `--surface-dark`, `--brand-primary`, `--brand-secondary`, `--brand-highlight`) for hero backgrounds, gradient text, and primary CTA buttons.
+- **`client/tailwind.config.js`**: Update the `ocean` (dark slate surfaces) and `brand` (teal accent scale) objects, and `client/src/utils/constants.js` for category badge colors.
+
+### 2. Where Key Logic Lives
+- **Routing & Role Guards**: `client/src/App.jsx` and `client/src/components/ProtectedRoute.jsx`
+- **Auth State & Token Sync**: `client/src/context/AuthContext.jsx`
+- **API Client & Error Formatting**: `client/src/services/api.js`
+- **Backend Entry & Database Fallback**: `server/server.js` and `server/config/db.js`
+- **Models → Controllers → Routes**: `server/models/`, `server/controllers/`, `server/routes/`
+
+### 3. Windows PowerShell Tip
+If PowerShell blocks `npm` scripts (`npm.ps1 cannot be loaded`), use `npm.cmd`:
+```powershell
+npm.cmd --prefix server run dev
+npm.cmd --prefix client run dev
+```

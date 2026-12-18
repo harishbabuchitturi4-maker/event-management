@@ -24,7 +24,7 @@ export default function AnalyticsBarChart({ title, subtitle, items = [], valueSu
                 </div>
                 <div className="h-2.5 w-full rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-violet-600 to-blue-500 transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-brand-600 to-sky-600 transition-all duration-500"
                     style={{ width: `${item.value === 0 ? 0 : pct}%` }}
                   />
                 </div>
